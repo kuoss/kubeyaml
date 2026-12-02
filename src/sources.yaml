@@ -354,6 +354,8 @@
   repo: https://charts.bitnami.com/bitnami
 - name: traefik
   repo: https://helm.traefik.io/traefik
+- name: varnish-cache
+  repo: oci://docker.io/varnish
 - name: vault
   repo: https://helm.releases.hashicorp.com
 - name: vcluster

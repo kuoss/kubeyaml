@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: varnish-cache
+    app.kubernetes.io/version: 9.1.0
+    helm.sh/chart: varnish-cache-1.10.1
+  name: release-name-varnish-cache
+spec:
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ports:
+  - name: http
+    port: 80
+    targetPort: 6081
+  selector:
+    app.kubernetes.io/instance: release-name
+    app.kubernetes.io/name: varnish-cache
+  type: NodePort
